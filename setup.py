@@ -49,6 +49,15 @@ class get_pybind_include:
         return pybind11.get_include(self.user)
 
 
+class get_numpy_include:
+    """Helper class to determine the NumPy include path."""
+
+    def __str__(self):
+        import numpy
+
+        return numpy.get_include()
+
+
 try:
     coverage_index = sys.argv.index("--coverage")
 except ValueError:
@@ -75,6 +84,8 @@ ext_modules = [
             # Path to pybind11 headers
             get_pybind_include(),
             get_pybind_include(user=True),
+            # Path to numpy headers
+            get_numpy_include(),
             # Path to fasttext source code
             FASTTEXT_SRC,
         ],
@@ -194,7 +205,7 @@ setup(
         "Operating System :: Unix",
         "Operating System :: MacOS",
     ],
-    install_requires=["pybind11>=2.2", "setuptools >= 0.7.0", "numpy"],
+    install_requires=["pybind11>=2.12.0", "setuptools >= 0.7.0", "numpy>=2.0.0"],
     cmdclass={"build_ext": BuildExt},
     packages=[
         str("fasttext"),
